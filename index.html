@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ALLIE'S MEMORY ARCHIVE</title>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+
+  <!-- Pixel Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- BOOT SCREEN -->
+<div class="boot-screen" id="boot">
+  <div class="boot-text" id="bootText"></div>
+
+  <!-- BOOT SCREEN MOVING IMAGES -->
+  <div class="boot-image-strip">
+    <div class="boot-image-track">
+      <img src="images/schoolicecream.png">
+      <img src="images/lalaloopsy.png">
+      <img src="images/trixyogurt.png">
+      <img src="images/koreandogbook.png">
+      <img src="images/cornpopper.png">
+      <img src="images/passportphoto.jpeg">
+      <img src="images/rainbowloomboxOPEN.png">
+      <img src="images/meetupspot.png">
+
+      <img src="images/schoolicecream.png">
+      <img src="images/lalaloopsy.png">
+      <img src="images/trixyogurt.png">
+      <img src="images/koreandogbook.png">
+      <img src="images/cornpopper.png">
+      <img src="images/passportphoto.jpeg">
+      <img src="images/rainbowloomboxOPEN.png">
+      <img src="images/meetupspot.png">
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>MEMORY ARCHIVE</h1>
+  <p>SELECT FILE</p>
+</div>
+
+<!-- UI BAR -->
+<div class="ui-bar">
+
+  <div class="tabs">
+    <button onclick="filterItems('all')">ALL</button>
+    <button onclick="filterItems('toys')">TOYS</button>
+    <button onclick="filterItems('school')">SCHOOL</button>
+    <button onclick="filterItems('electronics')">ELECTRONICS</button>
+    <button onclick="filterItems('family')">FAMILY</button>
+    <button onclick="filterItems('random')">RANDOM</button>
+    <button onclick="filterItems('statement')">STATEMENT</button>
+    
+  </div>
+
+  <div class="progress">
+    FILES ACCESSED: <span id="counter">0</span> / 80
+  </div>
+
+</div>
+
+<!-- TOOLTIP (NEW) -->
+<div id="tooltip"></div>
+
+<div class="archive-grid">
+
+  <img src="images/schoolicecream.png" class="archive-item school"
+       data-text="You can almost taste the wood."
+       data-locked="false">
+
+  <img src="images/lalaloopsy.png" class="archive-item toys"
+       data-text="The smell of this plastic was addicting."
+       data-locked="false">
+
+  <img src="images/sketcherslightshoes.png" class="archive-item random"
+       data-text="I remember this... I think."
+       data-locked="false">
+
+  <img src="images/trixyogurt.png" class="archive-item random"
+       data-text="Trix Yogurt. How dare they discontinue this..."
+       data-locked="false">
+
+  <img src="images/koreandogbook.png" class="archive-item school"
+       data-text="Silly book."
+       data-locked="false">
+
+  <img src="images/scholasticbookform.png" class="archive-item school"
+       data-text="Scholastic book order form. My mom would never let us buy from these. Maybe if she was in a good mood."
+       data-locked="false">
+  
+  <img src="images/cornpopper.png" class="archive-item toys"
+       data-text="Kinda sad I dont see these anymore. Do they still exist???"
+       data-locked="false">
+
+  <img src="images/passportphoto.jpeg" class="archive-item family"
+       data-text="Funny how this is the only government photo I like."
+       data-locked="false">
+
+  <img src="images/rainbowloomboxOPEN.png" class="archive-item toys"
+       data-text="The rainbow loom craze. Literally got so big that my elementary school had baned them."
+       data-locked="false">
+
+  <img src="images/meetupspot.png" class="archive-item random"
+       data-text="The usual meet up stop when playing outside. I used to use it as a table."
+       data-locked="false">
+
+  <img src="images/theo.png" class="archive-item family"
+       data-text="Theo is my old cat. We rescused him when he was a stray kitten. Hes very cute isnt he."
+       data-locked="false">
+
+  <img src="images/DS.png" class="archive-item electronics"
+       data-text="My DS. Oh I loved this thing. I used to play so many different games."
+       data-locked="false">
+
+  <img src="images/cinderellashoe.png" class="archive-item random"
+       data-text="Oh these used to hurt like hell MY GOD."
+       data-locked="false">
+
+  <img src="images/petethecat.png" class="archive-item school"
+       data-text="Had several book sof pete. Dont really reemeber the stories."
+       data-locked="false">
+
+  <img src="images/hanbok.png" class="archive-item random"
+       data-text="I used to have one that looked just like this. Too bad I dont have it anymore."
+       data-locked="false">
+
+  <img src="images/cordurybook.png" class="archive-item school"
+       data-text="I liked this book purely becasue it was cute."
+       data-locked="false">
+
+  <img src="images/chuckecheeseticket.png" class="archive-item random"
+       data-text="Apparently physical tickets arent a thing anymore. How could arcades get rid of this... it removes the satisfation."
+       data-locked="false">
+
+  <img src="images/ticketrec.png" class="archive-item random"
+       data-text="This paper would always disapoint me. Always overestimated how much I thought I won."
+       data-locked="false">
+
+  <img src="images/cookingmama.png" class="archive-item electronics"
+       data-text="One of my favorite DS games."
+       data-locked="false">
+
+  <img src="images/ikeaflowerlamp.png" class="archive-item random"
+       data-text="Not sure how I feel about the newer design. Im glad I grew up with this one. My sister and I matched."
+       data-locked="false">
+
+  <img src="images/crayola.png" class="archive-item school"
+       data-text="I burned through so many crayons it was insane. I remeber drawing on the wall with these."
+       data-locked="false">
+
+  <img src="images/whereswaldo.png" class="archive-item school"
+       data-text="Trying to find this man always stressed me out. Waldo was very good at hiding."
+       data-locked="false">
+
+  <img src="images/digicam.png" class="archive-item electronics"
+       data-text="This was orginally my moms before I took it haha. Its probably as old as me."
+       data-locked="false">
+
+  <img src="images/wiiconroller.png" class="archive-item electronics"
+       data-text="Wii sports and Super Mario was peak. Having an older sibling means you will never be allowed to be Player 1"
+       data-locked="false">
+
+  <img src="images/LincolnLogs.png" class="archive-item toys"
+       data-text="Growing up with a brother means my house had a lot of building and construction toys."
+       data-locked="false">
+
+  <img src="images/zhuzhupets.png" class="archive-item toys"
+       data-text="I had at least 4 of these. Were they battery powered? I forgot."
+       data-locked="false">
+
+  <img src="images/pillowpet.png" class="archive-item toys"
+       data-text="The commercial for this was what infleunced me to want it. I think it was a gift."
+       data-locked="false">
+
+  <img src="images/biking.png" class="archive-item family"
+       data-text="Doesnt this look fun? Maybe this is when I satrted biking."
+       data-locked="false">
+
+  <img src="images/cros.png" class="archive-item random"
+       data-text="These always broke so easily."
+       data-locked="false">
+
+  <img src="images/pacmanDS.png" class="archive-item electronics"
+       data-text="The game I would secretly play when I was supposed to be asleep."
+       data-locked="false">
+
+  <img src="images/yesnoeraser.png" class="archive-item school"
+       data-text="The eraser of fate. YES NO or MAYBE?"
+       data-locked="false">
+
+  <img src="images/babylips.png" class="archive-item random"
+       data-text="Smelled so good but I didnt like using it becsaue of the color."
+       data-locked="false">
+
+  <img src="images/strawberrycandy.png" class="archive-item random"
+       data-text="My grandma used to randomly spawn these in. Never seen it anywhere else."
+       data-locked="false">
+
+  <img src="images/cityrug.png" class="archive-item random"
+       data-text="When I was bored I would trace or follow the roads with my finger."
+       data-locked="false">
+
+  <img src="images/CD.png" class="archive-item electronics"
+       data-text="Makes me a bit sad that younger kids dont even know what this is."
+       data-locked="false">
+
+  <img src="images/lpshouse.png" class="archive-item toys"
+       data-text="Another discontinued item. I had many LPS dolls to go with this house."
+       data-locked="false">
+
+  <img src="images/littlemisssunshine.png" class="archive-item school"
+       data-text="I found these in a library. A whole wall dedicated to just little miss."
+       data-locked="false">
+
+  <img src="images/ikeachair.png" class="archive-item random"
+       data-text="I still have these IKEA chairs. The table it came as a set with is long gone. It is now my stepping stool to reach the top of my closets."
+       data-locked="false">
+
+  <img src="images/Grandparents.jpeg" class="archive-item family"
+       data-text="My 'movie star' grandparents. The first photo I have seen of them as young adults."
+       data-locked="false">
+
+  <img src="images/pencil.png" class="archive-item school"
+       data-text="The pencil that we were forced to get. For some reason teachers had an issue with mechanical pencils."
+       data-locked="false">
+
+  <img src="images/bubblegummedicine.png" class="archive-item random"
+       data-text="Apparently a lot of people hated the bubblegum flavored medicine they were forced to take? I loved this."
+       data-locked="false">
+
+  <img src="images/monopolycat.png" class="archive-item toys"
+       data-text="The pencil that we were forced to get. For some reason teachers had an issue with mechanical pencils."
+       data-locked="false">
+
+  <img src="images/Polaroid.png" class="archive-item electronics"
+       data-text="I dont think we have this anymore. Old Polaroids used to have this filter to them. Wish I still had it."
+       data-locked="false">
+
+  <img src="images/campolaroid.png" class="archive-item family"
+       data-text="Wish photos were still taken like this."
+       data-locked="false">
+
+  <img src="images/coins.png" class="archive-item random"
+       data-text="My family traveled a lot. We had many different currency lying around"
+       data-locked="false">
+
+  <img src="images/babyshoes.png" class="archive-item random"
+       data-text="Can you believe I used to fit in these?"
+       data-locked="false">
+
+  <img src="images/camcorder.png" class="archive-item electronics"
+       data-text="I dont have the battery charger for this. I have to find it if its still in my house."
+       data-locked="false">
+
+  <img src="images/camremote.png" class="archive-item electronics"
+       data-text="I dont understand how this remote worked haha."
+       data-locked="false">
+
+  <img src="images/shelfkor.png" class="archive-item random"
+       data-text="This usually stored my mom's important cherished things."
+       data-locked="false">
+
+  <img src="images/clickclackmoo.png" class="archive-item school"
+       data-text="I kind of remember this."
+       data-locked="false">
+
+  <img src="images/beachday.png" class="archive-item family"
+       data-text="Played with sand whenever I went to the beach. I loved the deisgn of the swimsuit I wore too"
+       data-locked="false">
+
+  <img src="images/jellyshoes.png" class="archive-item random"
+       data-text="Somehow these plastic shoes were pretty comfortable."
+       data-locked="false">
+
+  <img src="images/pinky.png" class="archive-item toys"
+       data-text="I apparently hated this orginally. Now it belongs to my sister."
+       data-locked="false">
+
+  <img src="images/oliviabook.png" class="archive-item school"
+       data-text="Something about this book was so satisfying to me."
+       data-locked="false">
+
+  <img src="images/babyshoe2.png" class="archive-item random"
+       data-text="I think this was also mine but it seems like somethign my brother wouldve worn too."
+       data-locked="false">
+
+  <img src="images/clock.png" class="archive-item random"
+       data-text="This clock is older than me. It plays music every hour. You can also press the button to play the music."
+       data-locked="false">
+
+  <img src="images/plant.png" class="archive-item random"
+       data-text="Grew up with a lot of plants in my house."
+       data-locked="false">
+
+  <img src="images/chickabook.png" class="archive-item school"
+       data-text="Funny how these are the only offical government photos I like."
+       data-locked="false">
+
+  <img src="images/ipad.png" class="archive-item electronics"
+       data-text="My screentime on this was so bad."
+       data-locked="false">
+
+  <img src="images/teacup.png" class="archive-item random"
+       data-text="I accidently microwaved this one time without knowing it had metal on the rim. It scared me bad."
+       data-locked="false">
+
+
+</div>
+
+<!-- WRITTEN STATEMENT CATEGORY -->
+<div class="statement-section hidden" id="statementSection">
+  <div class="statement-box">
+    <h2>WRITTEN STATEMENT</h2>
+
+    <p class="statement-text">
+      This archive comes from a very specific moment of growing up. I think people often group younger generations together. However, there is a huge difference between Gen Z and the kids growing up right now. Gen Alpha is growing up in a world where the internet, smartphones, and constant digital access have always been there. For a lot of us born in the early 2000s that was not the case. I remember using cable TV, CDs, and physical media. I remember seeing my parents use Blackberries, digital cameras, and camcorders. A lot of the objects in this archive are things that younger kids today might not even recognize. They were very ordinary things at the time but looking back, they feel very specific to that era. <br>
+I was also lucky in that my mom often got the latest or most popular things at the time. Because of that, I feel like I experienced a wide range of trends and objects that defined that period. This archive reflects that. I know not everyone grew up in America, so some of these objects might feel unfamiliar. I think a lot of them will still feel recognizable. <br>
+The old video game aesthetic comes from that same place. Early digital interfaces, simple graphics, and pixelated visuals were part of the environment. Using that style allows the archive to feel like something you are accessing rather than just looking at. It turns these objects into files, like pieces of memory being opened and revisited.
+  </div>
+</div>
+
+<div class="popup hidden">
+  <div class="popup-box">
+    <p id="popup-text"></p>
+    <p class="continue">[CLICK ANYWHERE TO CLOSE]</p>
+  </div>
+</div>
+
+<script>
+
+/* ---------------- BOOT SCREEN (UNCHANGED) ---------------- */
+
+const bootLines = [
+  "> INITIALIZING MEMORY...",
+  "> LOADING FILES...",
+  "> RESTORING DATA...",
+  "> VERIFYING ARCHIVE...",
+  "> ACCESS GRANTED"
+];
+
+let bootIndex = 0;
+const bootText = document.getElementById("bootText");
+
+let cursorVisible = true;
+setInterval(() => {
+  cursorVisible = !cursorVisible;
+}, 500);
+
+function typeBootLine(text, callback) {
+  let i = 0;
+
+  const line = document.createElement("div");
+  bootText.appendChild(line);
+
+  function typing() {
+    if (i < text.length) {
+      line.textContent = text.substring(0, i + 1) + (cursorVisible ? "_" : "");
+      i++;
+      setTimeout(typing, 15 + Math.random() * 20);
+    } else {
+      line.textContent = text;
+      setTimeout(callback, 400 + Math.random() * 400);
+    }
+  }
+
+  typing();
+}
+
+function runBootSequence() {
+  if (bootIndex < bootLines.length) {
+    typeBootLine(bootLines[bootIndex], () => {
+      bootIndex++;
+      runBootSequence();
+    });
+  } else {
+    setTimeout(() => {
+      document.getElementById("boot").style.opacity = "0";
+      setTimeout(() => {
+        document.getElementById("boot").style.display = "none";
+      }, 800);
+    }, 600);
+  }
+}
+
+window.onload = runBootSequence;
+
+/* ---------------- ORIGINAL SCRIPT (UPDATED ONLY TO FIX JUMBLED TEXT) ---------------- */
+
+const items = document.querySelectorAll(".archive-item");
+const popup = document.querySelector(".popup");
+const popupText = document.getElementById("popup-text");
+const counter = document.getElementById("counter");
+const archiveGrid = document.querySelector(".archive-grid");
+const statementSection = document.getElementById("statementSection");
+
+let accessed = 0;
+let typingTimeout;
+
+const hoverSound = new Audio("sounds/ ");
+const typeSound = new Audio("sounds/typi.mp3");
+const openSound = new Audio("sounds/beep1.wav");
+
+/* ---------------- TOOLTIP (NEW) ---------------- */
+
+const tooltip = document.getElementById("tooltip");
+
+items.forEach(item => {
+
+  item.addEventListener("mouseenter", (e) => {
+    tooltip.style.opacity = "1";
+    tooltip.textContent = item.dataset.text;
+  });
+
+  item.addEventListener("mousemove", (e) => {
+    tooltip.style.left = e.pageX + 10 + "px";
+    tooltip.style.top = e.pageY + 10 + "px";
+  });
+
+  item.addEventListener("mouseleave", () => {
+    tooltip.style.opacity = "0";
+  });
+
+});
+
+/* ---------------- EXISTING HOVER SOUND ---------------- */
+
+items.forEach(item => {
+  item.addEventListener("mouseenter", () => {
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+  });
+});
+
+/* ---------------- CLICK ITEMS (UNCHANGED) ---------------- */
+
+items.forEach(item => {
+  item.addEventListener("click", () => {
+
+    if (item.dataset.locked === "true") {
+      let required = parseInt(item.dataset.unlock);
+
+      if (accessed < required) {
+        showText("FILE LOCKED...");
+        return;
+      } else {
+        item.classList.remove("locked");
+        item.dataset.locked = "false";
+      }
+    }
+
+    accessed++;
+    counter.textContent = accessed;
+
+    openSound.currentTime = 0;
+    openSound.play();
+
+    popup.classList.remove("hidden");
+    typeText(item.dataset.text);
+  });
+});
+
+popup.addEventListener("click", () => {
+  clearTimeout(typingTimeout);
+  popup.classList.add("hidden");
+  popupText.textContent = "";
+});
+
+function typeText(text) {
+  clearTimeout(typingTimeout);
+  popupText.textContent = "";
+  let i = 0;
+
+  function typing() {
+    if (i < text.length && !popup.classList.contains("hidden")) {
+      popupText.textContent += text[i];
+      typeSound.currentTime = 0;
+      typeSound.play();
+      i++;
+      typingTimeout = setTimeout(typing, 25);
+    }
+  }
+
+  typing();
+}
+
+function showText(text) {
+  clearTimeout(typingTimeout);
+  popup.classList.remove("hidden");
+  popupText.textContent = text;
+}
+
+function filterItems(category) {
+  const items = document.querySelectorAll(".archive-item");
+
+  if (category === "statement") {
+    archiveGrid.style.display = "none";
+    statementSection.classList.remove("hidden");
+    tooltip.style.opacity = "0";
+    return;
+  }
+
+  archiveGrid.style.display = "grid";
+  statementSection.classList.add("hidden");
+
+  items.forEach(item => {
+    if (category === "all") {
+      item.style.display = "block";
+    } else {
+      item.style.display = item.classList.contains(category)
+        ? "block"
+        : "none";
+    }
+  });
+}
+
+setInterval(() => {
+  document.body.classList.add("glitch");
+  setTimeout(() => {
+    document.body.classList.remove("glitch");
+  }, 120);
+}, 5000);
+
+
+</script>
+
+</body>
+</html>
